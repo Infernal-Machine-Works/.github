@@ -19,7 +19,8 @@ Some of the machinery is already available. These public projects can be used in
 
 | Tool | What it does | Current scope and setup |
 | --- | --- | --- |
-| [mcpInkscape](https://github.com/tspspi/mcpinkscape) | Gives agents tools for editable vector graphics, illustrations, diagrams and documentation, including rendering and export. | RC1 / work in progress. Offline SVG operations and optional live Inkscape integration. [Setup and quick start](https://github.com/tspspi/mcpinkscape#installation). |
+| [mcpInkscape](https://github.com/tspspi/mcpinkscape) | Gives agents tools for editable vector graphics, illustrations, diagrams and documentation, including rendering and export. | RC1 / work in progress. Offline SVG and live Inkscape editing, with managed launch, bridge activation, recovery, save-on-shutdown and interactive handoff on Unix graphical sessions. [Setup and quick start](https://github.com/tspspi/mcpinkscape#installation). |
+| [mcpBlender](https://github.com/Infernal-Machine-Works/mcpBlender) | Gives agents tools for 3D assets, materials, animation, rendered illustrations and video assembly in Blender. | Work in progress. GUI/headless workflows; live qualification currently covers FreeBSD with Blender 5.0.1. [Setup and quick start](https://github.com/Infernal-Machine-Works/mcpBlender#installation). |
 | [mcpFreeCAD](https://github.com/Infernal-Machine-Works/mcpFreeCAD) | Gives agents access to FreeCAD document management, parametric modeling, model inspection and snapshots. | Published subset of the wider project, with optional workbench support. [Setup and quick start](https://github.com/Infernal-Machine-Works/mcpFreeCAD#installation). |
 | [mini-apigw](https://github.com/Infernal-Machine-Works/mini-apigw) | Routes model and image-generation requests to multiple backends, with scheduling, shared-resource serialization and usage accounting. | Work in progress; supports a defined set of OpenAI-compatible endpoints. [Setup and configuration](https://github.com/Infernal-Machine-Works/mini-apigw#installation). |
 | [v4lliveview](https://github.com/Infernal-Machine-Works/v4lliveview) | Provides a FreeBSD V4L2 camera tee so capture clients and live observers can share camera frames. | FreeBSD-specific, with foreground preview and headless variants. [Build and usage](https://github.com/Infernal-Machine-Works/v4lliveview#canonical-builds). |
@@ -119,9 +120,11 @@ The Drawing Office covers:
 * technical illustrations and editable vector graphics
 * diagrams, schematics and annotated views
 * documentation figures, posters and layout
+* 3D illustrations, model visualization and rendered assets
+* animation and video assembly
 * rendered previews and review of exported documents
 
-[mcpInkscape](https://github.com/tspspi/mcpinkscape) supplies a public tool interface for this work. The drawing stays editable, while structural inspection and rendered feedback help the agent check its result.
+[mcpInkscape](https://github.com/tspspi/mcpinkscape) handles vector documents; [mcpBlender](https://github.com/Infernal-Machine-Works/mcpBlender) brings 3D scenes, animation and video work into the Drawing Office. Editable source documents and rendered feedback let both people and agents inspect and revise the result.
 
 ### Simulation & Validation
 
@@ -295,7 +298,7 @@ The organization is intentionally broader than a single application or agent fra
 Repositories generally belong to one or more parts of the factory:
 
 * **The Design Office**: CAD, CAM and engineering automation.
-* **The Drawing Office**: Documentation, technical illustrations, vector graphics and visual communication.
+* **The Drawing Office**: Documentation, vector graphics, 3D illustrations, animation and video production.
 * **The Simulation Department**: Physics, geometry, machine simulation and deterministic validators.
 * **The Control Room**: Agents, planners, orchestration and execution infrastructure.
 * **The Machine Shop**: Robotics, manufacturing and physical automation.
