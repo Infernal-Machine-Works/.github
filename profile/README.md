@@ -1,6 +1,5 @@
 # Infernal Machine Works
 
-
 > **Building machines that build machines.**
 > Open infrastructure for autonomous and AI-assisted engineering — from reasoning to reality.
 
@@ -13,6 +12,26 @@ Modern language models are remarkably capable reasoning engines. They can write 
 It needs persistent projects and artifacts. It needs deterministic tools. It needs simulators that can tell it when an idea does not work. It needs CAD and CAM systems, software tests, hardware interfaces, machine controllers and ways to safely interact with physical equipment.
 
 **Infernal Machine Works builds that machinery.**
+
+## Tools on the Factory Floor
+
+Some of the machinery is already available. These public projects can be used independently; follow their setup guides for the supported software versions and operating modes.
+
+| Tool | What it does | Current scope and setup |
+| --- | --- | --- |
+| [mcpInkscape](https://github.com/tspspi/mcpinkscape) | Gives agents tools for editable vector graphics, illustrations, diagrams and documentation, including rendering and export. | RC1 / work in progress. Offline SVG operations and optional live Inkscape integration. [Setup and quick start](https://github.com/tspspi/mcpinkscape#installation). |
+| [mcpFreeCAD](https://github.com/Infernal-Machine-Works/mcpFreeCAD) | Gives agents access to FreeCAD document management, parametric modeling, model inspection and snapshots. | Published subset of the wider project, with optional workbench support. [Setup and quick start](https://github.com/Infernal-Machine-Works/mcpFreeCAD#installation). |
+| [mini-apigw](https://github.com/Infernal-Machine-Works/mini-apigw) | Routes model and image-generation requests to multiple backends, with scheduling, shared-resource serialization and usage accounting. | Work in progress; supports a defined set of OpenAI-compatible endpoints. [Setup and configuration](https://github.com/Infernal-Machine-Works/mini-apigw#installation). |
+| [v4lliveview](https://github.com/Infernal-Machine-Works/v4lliveview) | Provides a FreeBSD V4L2 camera tee so capture clients and live observers can share camera frames. | FreeBSD-specific, with foreground preview and headless variants. [Build and usage](https://github.com/Infernal-Machine-Works/v4lliveview#canonical-builds). |
+
+Tools are published incrementally as the wider infrastructure develops. The descriptions above cover what is available in the linked public projects; the engineering loop below describes the larger direction.
+
+### A Look at the Workbench
+
+* **Editable graphics:** the [Inkscape walkthrough](https://www.tspi.at/2026/09/13/llminkscape.html) follows an agent creating A0 posters, with editable SVG results, rendered views and export review. The document remains something a person can open and change afterward.
+* **Mechanical design:** the [FreeCAD walkthrough](https://www.tspi.at/2026/08/06/llmfreecad.html) shows agent-driven modeling and inspection, including a planetary gearbox that was subsequently printed. It illustrates a design-and-check workflow; the linked public repository defines the available tool surface.
+
+The useful pattern is the same: make something, inspect it, find what is wrong, and improve it. Occasionally the first version even fits.
 
 ## From Reasoning to Reality
 
@@ -91,11 +110,22 @@ This includes areas such as:
 
 The objective is not merely to generate files, but to make engineering operations **inspectable, scriptable and verifiable**.
 
+### Documentation & Visual Production
+
+Engineering also produces drawings, explanations and instructions. Someone eventually has to understand what the machine is supposed to do, how its parts fit together and which way round the suspicious-looking bracket goes.
+
+The Drawing Office covers:
+
+* technical illustrations and editable vector graphics
+* diagrams, schematics and annotated views
+* documentation figures, posters and layout
+* rendered previews and review of exported documents
+
+[mcpInkscape](https://github.com/tspspi/mcpinkscape) supplies a public tool interface for this work. The drawing stays editable, while structural inspection and rendered feedback help the agent check its result.
+
 ### Simulation & Validation
 
-Generative systems are good at producing plausible solutions. Engineering requires solutions that actually work.
-
-Simulation and validation therefore form a fundamental part of the architecture. Depending on the problem, this may involve:
+Simulation and validation provide feedback throughout the engineering loop. Depending on the problem, this may involve:
 
 * geometric and collision analysis
 * robot kinematics
@@ -111,9 +141,7 @@ These systems provide objective feedback that can be fed back into the reasoning
 
 ### Agents & Orchestration
 
-Engineering problems rarely consist of a single prompt followed by a single answer. They involve decomposition, experimentation, implementation, testing, failure, revision and eventually integration. 
-
-_Infernal Machine Works_ explores infrastructure for long-running engineering agents, including:
+Engineering work involves decomposition, experimentation, testing, revision and integration. _Infernal Machine Works_ explores infrastructure for keeping that process running across tasks and sessions, including:
 
 * task decomposition and planning
 * tool orchestration
@@ -139,8 +167,6 @@ Eventually, engineering leaves the computer. Projects in this area provide inter
 * custom automation hardware
 
 Physical execution is treated as another stage of the engineering pipeline rather than as a magical final `run()` call.
-
-Simulation, constraints, validation and feedback remain part of the loop.
 
 ### Hardware Interfaces
 
@@ -201,7 +227,7 @@ Each stage should expose validators appropriate to its domain.
 
 ### Tests before trust.
 
-Generated software is software. ompile it. Test it. Exercise it. Break it. The same philosophy applies beyond source code.
+Generated software is software. Compile it. Test it. Exercise it. Break it. The same philosophy applies beyond source code.
 
 ### Artifacts, not conversations.
 
@@ -260,7 +286,7 @@ Instead, increasingly capable systems can be constructed incrementally:
                └──────────────► iterate
 ```
 
-Different projects within Infernal Machine Works operate at different points on this ladder. Complete autonomy is not required for the infrastructure to be useful. Every step that turns an informal operation into an explicit, testable interface makes both human and machine-driven engineering easier.
+Projects operate at different points on this ladder. Each explicit, testable interface makes both human and machine-driven engineering easier, even when the next step still needs a person.
 
 ## The Factory Floor
 
@@ -269,6 +295,7 @@ The organization is intentionally broader than a single application or agent fra
 Repositories generally belong to one or more parts of the factory:
 
 * **The Design Office**: CAD, CAM and engineering automation.
+* **The Drawing Office**: Documentation, technical illustrations, vector graphics and visual communication.
 * **The Simulation Department**: Physics, geometry, machine simulation and deterministic validators.
 * **The Control Room**: Agents, planners, orchestration and execution infrastructure.
 * **The Machine Shop**: Robotics, manufacturing and physical automation.
@@ -295,7 +322,7 @@ None of these questions requires a magical artificial general engineer. They req
 
 Infernal Machine Works is an experimental engineering project.
 
-Some repositories contain useful standalone tools. Others contain prototypes, experiments or infrastructure being developed as part of a larger system. Interfaces may change while we learn what autonomous engineering actually requires in practice.
+The public tools above are at different stages of development; their repositories document the supported workflows and current limits. Other parts of the wider system remain prototypes or design work. Interfaces may change while we learn what autonomous engineering actually requires in practice.
 
 Expect machinery. Expect experiments. Occasionally expect smoke.
 
