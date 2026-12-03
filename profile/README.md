@@ -21,7 +21,7 @@ Some of the machinery is already available. These public projects can be used in
 | --- | --- | --- |
 | [mcpInkscape](https://github.com/tspspi/mcpinkscape) | Gives agents tools for editable vector graphics, illustrations, diagrams and documentation, including rendering and export. | RC1 / work in progress. Offline SVG and live Inkscape editing, with managed launch, bridge activation, recovery, save-on-shutdown and interactive handoff on Unix graphical sessions. [Setup and quick start](https://github.com/tspspi/mcpinkscape#installation). |
 | [mcpBlender](https://github.com/Infernal-Machine-Works/mcpBlender) | Gives agents tools for 3D assets, materials, animation, rendered illustrations and video assembly in Blender. | Work in progress. GUI/headless workflows; live qualification currently covers FreeBSD with Blender 5.0.1. [Setup and quick start](https://github.com/Infernal-Machine-Works/mcpBlender#installation). |
-| [mcpFreeCAD](https://github.com/Infernal-Machine-Works/mcpFreeCAD) | Gives agents access to FreeCAD document management, parametric modeling, model inspection and snapshots. | Published subset of the wider project, with optional workbench support. [Setup and quick start](https://github.com/Infernal-Machine-Works/mcpFreeCAD#installation). |
+| [mcpFreeCAD](https://github.com/Infernal-Machine-Works/mcpFreeCAD) | Gives agents tools for parametric CAD, assembly checks, dimensioned TechDraw drawings, optional optical ray tracing and material assignments. | Inspect drawings and export PNG, SVG or PDF. Optical tools require a compatible OpticsWorkbench installation. [Setup](https://github.com/Infernal-Machine-Works/mcpFreeCAD#installation), [drawing tools](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/techdraw.md), [optics](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/optics.md). |
 | [mini-apigw](https://github.com/Infernal-Machine-Works/mini-apigw) | Routes model and image-generation requests to multiple backends, with scheduling, shared-resource serialization and usage accounting. | Work in progress; supports a defined set of OpenAI-compatible endpoints. [Setup and configuration](https://github.com/Infernal-Machine-Works/mini-apigw#installation). |
 | [v4lliveview](https://github.com/Infernal-Machine-Works/v4lliveview) | Provides a FreeBSD V4L2 camera tee so capture clients and live observers can share camera frames. | FreeBSD-specific, with foreground preview and headless variants. [Build and usage](https://github.com/Infernal-Machine-Works/v4lliveview#canonical-builds). |
 
@@ -108,6 +108,8 @@ This includes areas such as:
 * electronics and hardware design
 * machine configuration
 * engineering artifact management
+
+mcpFreeCAD connects the model to the drawing sheet: create dimensioned views, inspect them and deliver the drawings as images, SVG or PDF. With OpticsWorkbench installed, agents can also build optical scenes and trace rays. Material assignments keep the intended physical properties attached to the parts they describe.
 
 The objective is not merely to generate files, but to make engineering operations **inspectable, scriptable and verifiable**.
 
