@@ -21,7 +21,7 @@ Some of the machinery is already available. These public projects can be used in
 | --- | --- | --- |
 | [mcpInkscape](https://github.com/tspspi/mcpinkscape) | Gives agents tools for editable vector graphics, illustrations, diagrams and documentation, including rendering and export. | RC1 / work in progress. Offline SVG and live Inkscape editing, with managed launch, bridge activation, recovery, save-on-shutdown and interactive handoff on Unix graphical sessions. [Setup and quick start](https://github.com/tspspi/mcpinkscape#installation). |
 | [mcpBlender](https://github.com/Infernal-Machine-Works/mcpBlender) | Gives agents tools for 3D assets, materials, animation, rendered illustrations and video assembly in Blender. | Work in progress. GUI/headless workflows; live qualification currently covers FreeBSD with Blender 5.0.1. [Setup and quick start](https://github.com/Infernal-Machine-Works/mcpBlender#installation). |
-| [mcpFreeCAD](https://github.com/Infernal-Machine-Works/mcpFreeCAD) | Gives agents tools for parametric CAD, assembly checks, dimensioned TechDraw drawings, optional optical ray tracing and material assignments. | Inspect drawings and export PNG, SVG or PDF. Optical tools require a compatible OpticsWorkbench installation. [Setup](https://github.com/Infernal-Machine-Works/mcpFreeCAD#installation), [drawing tools](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/techdraw.md), [optics](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/optics.md). |
+| [mcpFreeCAD](https://github.com/Infernal-Machine-Works/mcpFreeCAD) | Gives agents tools for parametric CAD, assembly checks, dimensioned drawings and finite element studies, with optional optical ray tracing and material assignments. | Build meshes, run supported CalculiX or Elmer analyses, inspect result fields and compare design parameters. Solver execution requires the corresponding external solver; ray tracing requires OpticsWorkbench. [Setup](https://github.com/Infernal-Machine-Works/mcpFreeCAD#installation), [drawings](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/techdraw.md), [FEM](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/fem-solvers.md), [optics](https://github.com/Infernal-Machine-Works/mcpFreeCAD/blob/master/docs/optics.md). |
 | [mini-apigw](https://github.com/Infernal-Machine-Works/mini-apigw) | Routes model and image-generation requests to multiple backends, with scheduling, shared-resource serialization and usage accounting. | Work in progress; supports a defined set of OpenAI-compatible endpoints. [Setup and configuration](https://github.com/Infernal-Machine-Works/mini-apigw#installation). |
 | [v4lliveview](https://github.com/Infernal-Machine-Works/v4lliveview) | Provides a FreeBSD V4L2 camera tee so capture clients and live observers can share camera frames. | FreeBSD-specific, with foreground preview and headless variants. [Build and usage](https://github.com/Infernal-Machine-Works/v4lliveview#canonical-builds). |
 
@@ -31,6 +31,8 @@ Tools are published incrementally as the wider infrastructure develops. The desc
 
 * **Editable graphics:** the [Inkscape walkthrough](https://www.tspi.at/2026/09/13/llminkscape.html) follows an agent creating A0 posters, with editable SVG results, rendered views and export review. The document remains something a person can open and change afterward.
 * **Mechanical design:** the [FreeCAD walkthrough](https://www.tspi.at/2026/08/06/llmfreecad.html) shows agent-driven modeling and inspection, including a planetary gearbox that was subsequently printed. It illustrates a design-and-check workflow; the linked public repository defines the available tool surface.
+
+* **Design studies:** the [FreeCAD parameter study](https://github.com/Infernal-Machine-Works/mcpFreeCAD#fem-parameter-study-demonstration) varies a part’s dimensions and compares volume and stress, then checks a promising candidate with a finer mesh. The [electrostatic example](https://github.com/Infernal-Machine-Works/mcpFreeCAD#fem-electrostatic-voltage-sweep) shows how changing an electrode voltage changes the modeled field. Both illustrate numerical workflows; physical performance needs its own evidence.
 
 The useful pattern is the same: make something, inspect it, find what is wrong, and improve it. Occasionally the first version even fits.
 
@@ -141,6 +143,8 @@ Simulation and validation provide feedback throughout the engineering loop. Depe
 * software test suites
 * hardware-in-the-loop testing
 * measurement and inspection
+
+With mcpFreeCAD, that feedback can stay close to the design: generate a volume mesh, set materials and boundary conditions, run a supported CalculiX or Elmer study, and inspect numerical fields and contour views. Parameter studies compare alternatives, while refinement checks show how the chosen result changes with the mesh. The supported models cover mechanics, heat, electrical and magnetic fields, and selected flow, transport and vibration problems. Each study still needs appropriate physical assumptions and boundary conditions.
 
 These systems provide objective feedback that can be fed back into the reasoning process. An agent should not need to *believe* that its design works when it can simply test it.
 
